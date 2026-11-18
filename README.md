@@ -15,6 +15,10 @@ in rheumatoid arthritis." *Journal of Orthopaedic Surgery and Research* 2025; 20
 15 February 2025. [doi:10.1186/s13018-025-05572-y](https://doi.org/10.1186/s13018-025-05572-y) ·
 [Europe PMC](https://europepmc.org/article/PMC/PMC11829552).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The only data file is **Supplementary Material 1** (`13018_2025_5572_MOESM1_ESM.xlsx`, sheet
@@ -237,7 +241,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding). "The authors extend their appreciation to the Deanship of Research and Graduate Studies at King Khalid University for funding this work through the General Research Project under grant number: GRP/112/45."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
