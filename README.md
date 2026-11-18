@@ -46,15 +46,50 @@ print the 19 mean (SD) pairs listed in `replay.py`.
 
 ```python
 import numpy as np
+
 np.random.seed(0)
-np.random.normal(size=164)                      # stream positions 0-163, not in the workbook
-bmi_ra   = np.random.normal(27.33, 4.45, 82)    # Table 1, RA        (positions 164-245)
-bmi_ctl  = np.random.normal(25.89, 3.60, 82)    # Table 1, controls  (246-327)
-dd_ra    = np.random.normal(8.20, 5.34, 82)     # disease duration   (328-409)
-vas_ra   = np.random.normal(55.62, 19.47, 82)   # pain               (410-491)
-ndi_ra   = np.random.normal(17.24, 7.88, 82)    # disability         (492-573)
-flex_ra  = np.random.normal(4.39, 1.21, 82)     # Table 2, then control, then the next row of
-flex_ctl = np.random.normal(1.13, 0.82, 82)     # Table 2 ... through CoP velocity (positions 574-1721)
+np.random.normal(size=164)                         # stream positions 0-163, not in the workbook
+
+# Table 1 (positions 164-573)
+bmi_ra   = np.random.normal(27.33, 4.45, 82)       # Body Mass Index, RA        (164-245)
+bmi_ctl  = np.random.normal(25.89, 3.60, 82)       # Body Mass Index, controls  (246-327)
+dd_ra    = np.random.normal(8.20, 5.34, 82)        # Disease Duration, RA       (328-409)
+vas_ra   = np.random.normal(55.62, 19.47, 82)      # Pain (VAS), RA             (410-491)
+ndi_ra   = np.random.normal(17.24, 7.88, 82)       # Disability (NDI), RA       (492-573)
+
+# Table 2 (positions 574-1721), each parameter's RA row then its control row
+flex_ra  = np.random.normal(4.39, 1.21, 82)        # Cervical Flexion, RA          (574-655)
+flex_ctl = np.random.normal(1.13, 0.82, 82)        # Cervical Flexion, controls    (656-737)
+ext_ra   = np.random.normal(6.78, 1.26, 82)        # Cervical Extension, RA        (738-819)
+ext_ctl  = np.random.normal(2.52, 0.76, 82)        # Cervical Extension, controls  (820-901)
+rotl_ra  = np.random.normal(5.23, 2.02, 82)        # Cervical Rotation Left, RA    (902-983)
+rotl_ctl = np.random.normal(2.01, 0.81, 82)        # Cervical Rotation Left, controls  (984-1065)
+rotr_ra  = np.random.normal(5.73, 1.32, 82)        # Cervical Rotation Right, RA   (1066-1147)
+rotr_ctl = np.random.normal(2.41, 0.76, 82)        # Cervical Rotation Right, controls (1148-1229)
+copl_ra  = np.random.normal(350.90, 52.29, 82)     # CoP Length (mm), RA           (1230-1311)
+copl_ctl = np.random.normal(285.70, 46.13, 82)     # CoP Length (mm), controls     (1312-1393)
+esa_ra   = np.random.normal(510.08, 142.10, 82)    # ESA 95% (mm^2), RA            (1394-1475)
+esa_ctl  = np.random.normal(293.20, 90.00, 82)     # ESA 95% (mm^2), controls      (1476-1557)
+copv_ra  = np.random.normal(15.06, 3.12, 82)       # CoP Velocity (mm/s), RA       (1558-1639)
+copv_ctl = np.random.normal(8.78, 2.43, 82)        # CoP Velocity (mm/s), controls (1640-1721)
+
+# Sheet layout: rows 2-83 are the 82 RA patients, rows 84-165 the 82 controls
+blank = np.full(82, np.nan)                        # the controls have no disease duration, pain or NDI
+sheet = {
+    "Body Mass Index":             np.concatenate([bmi_ra, bmi_ctl]),
+    "Disease Duration":            np.concatenate([dd_ra, blank]),
+    "Pain (VAS)":                  np.concatenate([vas_ra, blank]),
+    "Disability (NDI)":            np.concatenate([ndi_ra, blank]),
+    "Cervical Flexion (°)":        np.concatenate([flex_ra, flex_ctl]),
+    "Cervical Extension (°)":      np.concatenate([ext_ra, ext_ctl]),
+    "Cervical Rotation Left (°)":  np.concatenate([rotl_ra, rotl_ctl]),
+    "Cervical Rotation Right (°)": np.concatenate([rotr_ra, rotr_ctl]),
+    "CoP Length (mm)":             np.concatenate([copl_ra, copl_ctl]),
+    "ESA 95% (mm^2)":              np.concatenate([esa_ra, esa_ctl]),
+    "CoP Velocity (mm/s)":         np.concatenate([copv_ra, copv_ctl]),
+}
+for name, column in sheet.items():
+    print(name, column[:3], column[82:85])
 ```
 
 - **Values.** All 1,558 cells equal the draws to 15 or more significant digits (maximum relative
